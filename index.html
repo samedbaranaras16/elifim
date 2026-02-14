@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sevgililer Günü 💘</title>
+  <meta name="theme-color" content="#ff2d55"/>
+  <style>
+    :root{
+      --bg1:#fff0f6; --bg2:#ffe3ee; --card:#ffffffcc;
+      --text:#2b2b2b; --muted:#666; --accent:#ff2d55;
+      --shadow: 0 18px 60px rgba(0,0,0,.12);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      min-height:100vh;
+      background: radial-gradient(1200px 800px at 20% 10%, var(--bg2), transparent 70%),
+                  radial-gradient(1000px 700px at 80% 30%, #ffd6e7, transparent 60%),
+                  linear-gradient(180deg, var(--bg1), #fff);
+      overflow-x:hidden;
+    }
+    .wrap{max-width:980px; margin:0 auto; padding:28px 18px 90px;}
+    header{
+      position:relative;
+      padding:42px 18px 28px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.72));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroBG{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(700px 260px at 25% 18%, rgba(255,45,85,.18), transparent 55%),
+        url("photo2.jpeg") center/cover no-repeat;
+      filter:saturate(1.05) blur(14px);
+      transform: scale(1.15);
+      opacity:.35;
+    }
+    header > *{position:relative; z-index:1}
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      background:#fff; border:1px solid #ffd0df;
+      padding:10px 14px; border-radius:999px;
+      font-weight:600; color:#d0003a;
+    }
+    h1{margin:14px 0 8px; font-size: clamp(28px, 5vw, 52px); line-height:1.05;}
+    .subtitle{margin:0; color:var(--muted); font-size: clamp(14px, 2.1vw, 18px); max-width:70ch}
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;}
+    button, a.btn{
+      border:0; cursor:pointer;
+      background:var(--accent); color:#fff;
+      padding:12px 16px; border-radius:14px;
+      font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+      box-shadow: 0 10px 25px rgba(255,45,85,.25);
+      transition:.2s transform, .2s filter;
+    }
+    button:hover, a.btn:hover{transform: translateY(-1px); filter:brightness(1.03)}
+    .ghost{background:#fff; color:#d0003a; border:1px solid #ffd0df; box-shadow:none;}
+    section{margin-top:18px; padding:22px; border-radius: var(--radius);
+      background: var(--card); box-shadow: var(--shadow); backdrop-filter: blur(6px);
+    }
+    .grid{display:grid; gap:14px;}
+    .two{grid-template-columns: repeat(2, minmax(0,1fr));}
+    @media (max-width:780px){ .two{grid-template-columns:1fr;} header{padding:34px 16px 24px;} }
+
+    .timeline{display:grid; gap:10px; margin-top:10px;}
+    .item{background:#fff; border:1px solid #ffe0ea; padding:12px 14px; border-radius:16px;
+      display:flex; gap:12px; align-items:flex-start;}
+    .dot{width:12px; height:12px; border-radius:999px; margin-top:6px; background:var(--accent);
+      box-shadow: 0 0 0 6px rgba(255,45,85,.15); flex:0 0 auto;}
+    .item b{display:block}
+    .item small{color:var(--muted)}
+
+    .photos{grid-template-columns: repeat(3, minmax(0,1fr));}
+    @media (max-width:780px){ .photos{grid-template-columns: repeat(2, minmax(0,1fr));} }
+    .ph{aspect-ratio: 1 / 1; border-radius:18px; border:1px solid #ffe0ea; overflow:hidden;
+      position:relative; background:#fff;}
+    .ph img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.05);}
+    .ph::after{content:""; position:absolute; inset:0;
+      background: radial-gradient(500px 220px at 30% 20%, rgba(255,45,85,.18), transparent 55%);
+      pointer-events:none;}
+
+    .note{background:#fff; border:1px dashed #ffc0d2; padding:14px; border-radius:16px; color:#444;}
+    .questionRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; align-items:center;}
+    #noBtn{position:relative}
+
+    .player{
+      margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      background:#fff; border:1px solid #ffe0ea; padding:12px 12px; border-radius:16px;
+    }
+    .bar{flex:1 1 220px; height:10px; background:#ffe0ea; border-radius:999px; overflow:hidden;}
+    .bar > div{height:100%; width:0%; background:var(--accent); border-radius:999px; transition:width .15s linear}
+    .time{font-variant-numeric: tabular-nums; color:#777; font-size:13px}
+
+    footer{margin-top:18px; text-align:center; color:#888; font-size:13px;}
+
+    /* Floating hearts */
+    .heart{
+      position:absolute; width:18px; height:18px; transform:rotate(45deg);
+      background: var(--accent); opacity:.25;
+      border-radius: 4px;
+      animation: floatUp 10s linear infinite;
+    }
+    .heart:before,.heart:after{content:""; position:absolute; width:18px; height:18px;
+      background: var(--accent); border-radius: 999px;}
+    .heart:before{left:-9px; top:0}
+    .heart:after{left:0; top:-9px}
+    @keyframes floatUp{
+      0%{transform: translateY(40px) rotate(45deg); opacity:0}
+      10%{opacity:.25}
+      100%{transform: translateY(-520px) rotate(45deg); opacity:0}
+    }
+  
+    /* --- WOW animasyonlar --- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+      to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+    }
+    @keyframes glow {
+      0%,100% { text-shadow: 0 0 0 rgba(255,45,85,.0); }
+      50%     { text-shadow: 0 10px 35px rgba(255,45,85,.35); }
+    }
+    .reveal {
+      opacity: 0;
+      animation: fadeUp .9s ease forwards;
+    }
+    .reveal.delay1 { animation-delay: .10s; }
+    .reveal.delay2 { animation-delay: .25s; }
+    .reveal.delay3 { animation-delay: .40s; }
+    .nameGlow { animation: glow 2.6s ease-in-out infinite; }
+
+    .heroPhoto {
+      margin-top: 18px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #ffe0ea;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .heroPhoto img {
+      width: 100%;
+      height: min(62vh, 520px);
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+    }
+    .heroPhoto::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 55%, rgba(255,45,85,.10));
+      pointer-events:none;
+    }
+    .heroCaption{
+      position:absolute; left:16px; right:16px; bottom:14px;
+      color:#fff; font-weight:800;
+      font-size: clamp(16px, 2.2vw, 22px);
+      text-shadow: 0 8px 30px rgba(0,0,0,.45);
+    }
+  </style>
+</head>
+<body>
+
+<div id="startOverlay" style="
+position:fixed;
+inset:0;
+background:linear-gradient(180deg,#fff0f6,#ffe3ee);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+flex-direction:column;
+text-align:center;
+">
+  <h2 style="margin-bottom:20px;font-size:28px;">Elifim 💘</h2>
+  <button onclick="startExperience()" style="
+    background:#ff2d55;
+    color:#fff;
+    border:none;
+    padding:16px 28px;
+    border-radius:18px;
+    font-weight:800;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 15px 40px rgba(255,45,85,.35);
+  ">Şarkımızla Başla 🎵</button>
+</div>
+
+  <div class="wrap">
+    <header id="top">
+      <div class="heroBG" aria-hidden="true"></div>
+      <div class="badge">💘 <span>Sevgililer Günü Özel</span></div>
+      <h1 class="reveal delay1">
+        Canım <span class="nameGlow" style="color:var(--accent)">Elifim</span>,
+        <br>Bu Sayfa Senin İçin.
+      </h1>
+
+      <p class="subtitle reveal delay2">
+        Belki sana dünyaları veremem…  
+        Ama seninle dünyamı kurmak istiyorum.  
+        Gözlerinin içine baktığım her an,  
+        “işte burası evim” dediğim tek yer orası.
+      </p>
+
+      <div class="heroPhoto reveal delay3">
+        <img src="photo2.jpeg" alt="Aşkım & Ben">
+        <div class="heroCaption">Aşkım, iyi ki… 💘</div>
+      </div>
+
+      <div class="ctaRow">
+        <a class="btn" href="#askkutusu">🎁 Aşk Kutusu</a>
+        <a class="btn ghost" href="#galeri">📸 Fotoğraflar</a>
+        <button onclick="toggleSong()">🎵 Şarkımız</button>
+      </div>
+
+      <div class="player" id="player" style="display:none">
+        <button class="ghost" onclick="toggleSong()" id="pp">▶️</button>
+        <div class="bar" onclick="seek(event)"><div id="prog"></div></div>
+        <span class="time" id="t">0:00 / 0:00</span>
+      </div>
+
+      <!-- hearts -->
+      <div class="heart" style="left:8%; animation-delay:0s"></div>
+      <div class="heart" style="left:18%; width:14px; height:14px; animation-delay:1s"></div>
+      <div class="heart" style="left:32%; animation-delay:2.2s"></div>
+      <div class="heart" style="left:55%; width:12px; height:12px; animation-delay:1.4s"></div>
+      <div class="heart" style="left:74%; animation-delay:.6s"></div>
+      <div class="heart" style="left:88%; width:16px; height:16px; animation-delay:2.8s"></div>
+    </header>
+
+<section id="galeri">
+      <h2 style="margin:0 0 10px;">Fotoğraf Galerisi</h2>
+      <p style="margin:0 0 16px; color:var(--muted)">Yüklediğin fotoğrafları otomatik ekledim ✨</p>
+
+      <div class="grid photos">
+        <div class="ph"><img src="photo1.jpeg" alt="Fotoğraf 1"></div>
+        <div class="ph"><img src="photo2.jpeg" alt="Fotoğraf 2"></div>
+        <div class="ph"><img src="photo3.jpeg" alt="Fotoğraf 3"></div>
+        <div class="ph"><img src="photo4.jpeg" alt="Fotoğraf 4"></div>
+        <div class="ph"><img src="photo5.jpeg" alt="Fotoğraf 5"></div>
+      </div>
+    </section>
+
+
+    <section id="askkutusu">
+      <h2 style="margin:0 0 8px;">Aşk Kutusu 🎁</h2>
+      <p style="margin:0 0 14px; color:var(--muted)">
+        Bu kartlara dokun: her biri küçük bir “iyi ki” saklıyor. En altta da kilitli bir mesaj var…
+      </p>
+
+      <div class="cards">
+        <button class="card" onclick="flip(this)">
+          <span class="front">✨ Bugün</span>
+          <span class="back">Seni düşünmek, günün en güzel kısmı.</span>
+        </button>
+        <button class="card" onclick="flip(this)">
+          <span class="front">🌙 Gece</span>
+          <span class="back">Sesin, içimdeki bütün gürültüyü susturuyor.</span>
+        </button>
+        <button class="card" onclick="flip(this)">
+          <span class="front">☀️ Sabah</span>
+          <span class="back">Sen varsın diye, yarınlar daha kolay.</span>
+        </button>
+        <button class="card" onclick="flip(this)">
+          <span class="front">💘 Kalbim</span>
+          <span class="back">En güzel yerim, senin yanında.</span>
+        </button>
+        <button class="card" onclick="flip(this)">
+          <span class="front">🧿 Huzur</span>
+          <span class="back">Aşkım, “ev” dediğim yer sensin.</span>
+        </button>
+        <button class="card" onclick="flip(this)">
+          <span class="front">🔥 Heyecan</span>
+          <span class="back">Seninle her şey yeniden başlıyormuş gibi.</span>
+        </button>
+      </div>
+
+      <div class="lock">
+        <div style="font-weight:800; margin-bottom:6px;">Kilitli mesaj 🔒</div>
+        <div style="color:var(--muted); font-size:14px; margin-bottom:10px;">
+          Şifre: <b>ELIFIM</b> (büyük harf) yaz ve aç.
+        </div>
+        <div class="lockRow">
+          <input id="pass" placeholder="Şifreyi yaz..." autocomplete="off" />
+          <button class="ghost" onclick="unlock()">Aç</button>
+        </div>
+        <div id="secret" class="secret" aria-live="polite"></div>
+      </div>
+    </section>
+
+
+    <section id="soru">
+      <h2 style="margin:0 0 8px;">Sana küçük bir soru 🙂</h2>
+      <p style="margin:0; color:var(--muted)">Hayatımın geri kalanında benimle olmaya devam eder misin?</p>
+
+      <div class="questionRow">
+        <button onclick="yes()">Evet 💖</button>
+        <button id="noBtn" class="ghost" onmouseover="dodgeNo()">Hayır 🙈</button>
+        <span id="result" style="font-weight:700; color:#d0003a;"></span>
+      </div>
+    </section>
+
+    <footer>
+      Made with ❤️ • <a href="#top" style="color:#d0003a; text-decoration:none;">Yukarı çık</a>
+    </footer>
+
+    <audio id="song" preload="auto">
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const a = document.getElementById("song");
+    const player = document.getElementById("player");
+    const pp = document.getElementById("pp");
+    const prog = document.getElementById("prog");
+    const t = document.getElementById("t");
+
+    function toggleSong(){
+      player.style.display = "flex";
+      if(a.paused){ a.play(); pp.textContent="⏸️"; confettiHearts(); }
+      else { a.pause(); pp.textContent="▶️"; }
+    }
+
+    a.addEventListener("timeupdate", ()=>{
+      if(!isFinite(a.duration)) return;
+      const p = (a.currentTime / a.duration) * 100;
+      prog.style.width = p.toFixed(2) + "%";
+      t.textContent = fmt(a.currentTime) + " / " + fmt(a.duration);
+    });
+    a.addEventListener("ended", ()=>{ pp.textContent="▶️"; });
+
+    function seek(e){
+      if(!isFinite(a.duration)) return;
+      const bar = e.currentTarget.getBoundingClientRect();
+      const ratio = (e.clientX - bar.left) / bar.width;
+      a.currentTime = Math.max(0, Math.min(a.duration, ratio * a.duration));
+    }
+
+    function fmt(s){
+      s = Math.floor(s||0);
+      const m = Math.floor(s/60);
+      const ss = String(s%60).padStart(2,"0");
+      return m + ":" + ss;
+    }
+
+    function yes(){
+      document.getElementById("result").textContent = "Ben deee 💘";
+      confettiHearts();
+    }
+
+    function dodgeNo(){
+      const btn = document.getElementById("noBtn");
+      const parent = btn.parentElement;
+      const rect = parent.getBoundingClientRect();
+      const x = Math.random() * (rect.width - btn.offsetWidth);
+      const y = Math.random() * (rect.height - btn.offsetHeight);
+      btn.style.position = "absolute";
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    // tiny heart confetti (no libs)
+    function confettiHearts(){
+      for(let i=0;i<18;i++){
+        const h = document.createElement("div");
+        h.className="heart";
+        h.style.left = (10 + Math.random()*80) + "%";
+        h.style.opacity = 0.15 + Math.random()*0.35;
+        const s = 10 + Math.random()*14;
+        h.style.width = s+"px"; h.style.height=s+"px";
+        h.style.animationDuration = (5 + Math.random()*5) + "s";
+        h.style.animationDelay = (Math.random()*0.8) + "s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(), 9000);
+      }
+    }
+  
+    function flip(el){
+      el.classList.toggle("flipped");
+    }
+
+    function unlock(){
+      const v = (document.getElementById("pass").value || "").trim().toUpperCase();
+      const secret = document.getElementById("secret");
+      if(v === "ELIFIM"){
+        secret.style.display = "block";
+        secret.innerHTML = `
+          Aşkım…<br><br>
+          Bu sayfayı yaparken bile aklımdan tek bir şey geçti:
+          <b>senin yüzünde o gülüşü görmek</b>.<br><br>
+          Benim en güzel planım sensin.<br>
+          İyi ki varsın. 💘
+        `;
+        confettiHearts();
+      } else {
+        secret.style.display = "block";
+        secret.innerHTML = "İpucu: Şifre başlıktaki kelime 😉";
+      }
+    }
+  
+function startExperience(){
+  const overlay = document.getElementById("startOverlay");
+  overlay.style.opacity = "0";
+  setTimeout(()=> overlay.remove(), 500);
+  toggleSong(); // guaranteed user gesture
+}
+
+</script>
+</body>
+</html>
